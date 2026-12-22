@@ -316,37 +316,7 @@
                 ],
                 "custom_name": "anonymousNbt",
                 "minimum_attack_charge": "f32",
-                "damage_type": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "damageType",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "damageTypeId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "DamageTypeData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                ],
+                "damage_type": "varint",
                 "item_name": "anonymousNbt",
                 "item_model": "string",
                 "lore": [
@@ -681,7 +651,7 @@
                       "name": "bypassedBy",
                       "type": [
                         "option",
-                        "string"
+                        "IDSet"
                       ]
                     },
                     {
@@ -736,12 +706,13 @@
                             "2": "drink",
                             "3": "block",
                             "4": "bow",
-                            "5": "spear",
+                            "5": "trident",
                             "6": "crossbow",
                             "7": "spyglass",
                             "8": "toot_horn",
                             "9": "brush",
-                            "10": "bundle"
+                            "10": "bundle",
+                            "11": "spear"
                           }
                         }
                       ]
@@ -783,7 +754,7 @@
                     }
                   ]
                 ],
-                "damage_resistant": "string",
+                "damage_resistant": "IDSet",
                 "tool": [
                   "container",
                   [
@@ -887,11 +858,11 @@
                           "type": "varint",
                           "mappings": {
                             "0": "main_hand",
-                            "1": "off_hand",
-                            "2": "feet",
-                            "3": "legs",
-                            "4": "chest",
-                            "5": "head",
+                            "1": "feet",
+                            "2": "legs",
+                            "3": "chest",
+                            "4": "head",
+                            "5": "off_hand",
                             "6": "body",
                             "7": "saddle"
                           }
@@ -1295,100 +1266,37 @@
                 ],
                 "bucket_entity_data": "anonymousNbt",
                 "instrument": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
+                  "registryEntryHolder",
+                  {
+                    "baseName": "instrumentId",
+                    "otherwise": {
                       "name": "data",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "instrumentId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "InstrumentData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                      "type": "InstrumentData"
                     }
-                  ]
+                  }
                 ],
                 "provides_trim_material": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "material",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "materialId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "ArmorTrimMaterial"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                  "registryEntryHolder",
+                  {
+                    "baseName": "materialId",
+                    "otherwise": {
+                      "name": "data",
+                      "type": "ArmorTrimMaterial"
                     }
-                  ]
+                  }
                 ],
                 "ominous_bottle_amplifier": "varint",
                 "jukebox_playable": [
-                  "container",
-                  [
-                    {
-                      "name": "hasHolder",
-                      "type": "bool"
-                    },
-                    {
-                      "name": "song",
-                      "type": [
-                        "switch",
-                        {
-                          "compareTo": "hasHolder",
-                          "fields": {
-                            "true": [
-                              "registryEntryHolder",
-                              {
-                                "baseName": "songId",
-                                "otherwise": {
-                                  "name": "data",
-                                  "type": "JukeboxSongData"
-                                }
-                              }
-                            ],
-                            "false": "string"
-                          }
-                        }
-                      ]
+                  "registryEntryHolder",
+                  {
+                    "baseName": "songId",
+                    "otherwise": {
+                      "name": "data",
+                      "type": "JukeboxSongData"
                     }
-                  ]
+                  }
                 ],
-                "provides_banner_patterns": "string",
+                "provides_banner_patterns": "IDSet",
                 "recipes": "anonymousNbt",
                 "lodestone_tracker": [
                   "container",
@@ -1517,6 +1425,10 @@
                             "container",
                             [
                               {
+                                "name": "entityType",
+                                "type": "varint"
+                              },
+                              {
                                 "name": "nbtData",
                                 "type": "anonymousNbt"
                               },
@@ -1554,36 +1466,9 @@
                 "pig/sound_variant": "varint",
                 "cow/variant": "varint",
                 "cow/sound_variant": "varint",
-                "chicken/variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
-                "chicken/sound_variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
-                "zombie_nautilus/variant": [
-                  "registryEntryHolder",
-                  {
-                    "baseName": "variantId",
-                    "otherwise": {
-                      "name": "variantData",
-                      "type": "string"
-                    }
-                  }
-                ],
+                "chicken/variant": "varint",
+                "chicken/sound_variant": "varint",
+                "zombie_nautilus/variant": "varint",
                 "frog/variant": "varint",
                 "horse/variant": "varint",
                 "painting/variant": [
@@ -1761,11 +1646,17 @@
                   [
                     {
                       "name": "minValue",
-                      "type": "string"
+                      "type": [
+                        "option",
+                        "string"
+                      ]
                     },
                     {
                       "name": "maxValue",
-                      "type": "string"
+                      "type": [
+                        "option",
+                        "string"
+                      ]
                     }
                   ]
                 ]
@@ -1782,6 +1673,29 @@
         "type": "SlotComponent"
       }
     ],
+    "ComponentPredicateType": [
+      "mapper",
+      {
+        "type": "varint",
+        "mappings": {
+          "0": "damage",
+          "1": "enchantments",
+          "2": "stored_enchantments",
+          "3": "potion_contents",
+          "4": "custom_data",
+          "5": "container",
+          "6": "bundle_contents",
+          "7": "firework_explosion",
+          "8": "fireworks",
+          "9": "writable_book_content",
+          "10": "written_book_content",
+          "11": "attribute_modifiers",
+          "12": "trim",
+          "13": "jukebox_playable",
+          "14": "villager/variant"
+        }
+      }
+    ],
     "DataComponentMatchers": [
       "container",
       [
@@ -1795,7 +1709,32 @@
             "array",
             {
               "countType": "varint",
-              "type": "varint"
+              "type": [
+                "container",
+                [
+                  {
+                    "name": "isPredicate",
+                    "type": "bool"
+                  },
+                  {
+                    "name": "type",
+                    "type": [
+                      "switch",
+                      {
+                        "compareTo": "isPredicate",
+                        "fields": {
+                          "true": "ComponentPredicateType",
+                          "false": "SlotComponentType"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "data",
+                    "type": "anonymousNbt"
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -1838,7 +1777,10 @@
         },
         {
           "name": "nbt",
-          "type": "anonOptionalNbt"
+          "type": [
+            "option",
+            "anonymousNbt"
+          ]
         },
         {
           "name": "components",
@@ -1871,7 +1813,10 @@
         },
         {
           "name": "filteredContent",
-          "type": "anonOptionalNbt"
+          "type": [
+            "option",
+            "anonymousNbt"
+          ]
         }
       ]
     ],
@@ -3888,11 +3833,11 @@
       [
         {
           "name": "width",
-          "type": "i32"
+          "type": "varint"
         },
         {
           "name": "height",
-          "type": "i32"
+          "type": "varint"
         },
         {
           "name": "assetId",
