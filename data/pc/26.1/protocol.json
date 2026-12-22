@@ -2565,6 +2565,16 @@
       "container",
       [
         {
+          "name": "targetNodes",
+          "type": [
+            "array",
+            {
+              "countType": "varint",
+              "type": "Node"
+            }
+          ]
+        },
+        {
           "name": "openSet",
           "type": [
             "array",
@@ -2576,16 +2586,6 @@
         },
         {
           "name": "closedSet",
-          "type": [
-            "array",
-            {
-              "countType": "varint",
-              "type": "Node"
-            }
-          ]
-        },
-        {
-          "name": "targetNodes",
           "type": [
             "array",
             {
@@ -6788,9 +6788,9 @@
           {
             "type": "varint",
             "mappings": {
-              "0": "content",
-              "1": "sender",
-              "2": "target"
+              "0": "sender",
+              "1": "target",
+              "2": "content"
             }
           }
         ],
@@ -7807,19 +7807,19 @@
                     [
                       {
                         "name": "position",
-                        "type": "vec3f"
+                        "type": "vec3f64"
                       },
                       {
                         "name": "velocity",
-                        "type": "vec3f"
+                        "type": "vec3f64"
                       },
                       {
                         "name": "yaw",
-                        "type": "f32"
+                        "type": "i8"
                       },
                       {
                         "name": "pitch",
-                        "type": "f32"
+                        "type": "i8"
                       },
                       {
                         "name": "weight",
@@ -11542,15 +11542,15 @@
             {
               "name": "flags",
               "type": [
-                "mapper",
+                "bitflags",
                 {
                   "type": "u8",
-                  "mappings": {
-                    "0": "ignore_entities",
-                    "1": "show_air",
-                    "2": "show_bounding_box",
-                    "3": "strict"
-                  }
+                  "flags": [
+                    "ignore_entities",
+                    "show_air",
+                    "show_bounding_box",
+                    "strict"
+                  ]
                 }
               ]
             }
